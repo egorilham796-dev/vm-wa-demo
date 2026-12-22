@@ -147,10 +147,11 @@ h2:focus{outline:none}
 @media (max-height:740px){.tall .hint{display:none}}
 /* телефон боком */
 @media (max-height:520px) and (min-aspect-ratio:1/1){
-  .site-header{padding:10px 20px}
+  .site-header{grid-template-columns:auto 1fr auto;gap:20px;padding:10px 20px}
+  .header-scrim{height:70px}
   .header-cta{min-height:40px}
   .card{top:57%;width:37vw!important}
-  #k3{top:48%!important}
+  #k3{top:48%!important;width:46vw!important}
   .card h2,#k3 h2{font-size:1.25rem}
   .card p{margin-top:8px;font-size:.84rem;line-height:1.42}
   .card a{margin-top:4px;font-size:.88rem}

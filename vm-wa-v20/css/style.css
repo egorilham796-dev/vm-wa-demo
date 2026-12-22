@@ -104,6 +104,9 @@ footer a:last-child{width:44px;transform:rotate(-45deg);font-size:20px}
   small{margin-bottom:4px;font-size:12px}
   p{font-size:12px;line-height:1.4;margin-top:10px}
   .film #controls,.film #full{bottom:1.5svh}
+  #kontakt{min-height:calc(100svh - 84px);padding:calc(var(--bar) + 10px) var(--pad) 16px}
+  #kontakt h2{font-size:5.4vw;margin-bottom:12px}
+  footer{height:84px;min-height:84px}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important}
