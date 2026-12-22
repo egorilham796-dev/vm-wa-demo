@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V&amp;M Werbeagentur - Die Idee fährt los</title>
+<meta name="description" content="Aus einer Skizze wird ein Modell, aus dem Modell ein Auto, und das Auto fährt durch den Bildschirm hinaus: ein Film, den Sie mit dem Scrollen steuern.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../vm-wa-v11/assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/still/k0-m.webp" media="(max-width:820px)">
+<link rel="preload" as="image" href="assets/still/k0.webp" media="(min-width:821px)">
+<link rel="preload" as="font" type="font/woff2" href="../vm-wa-v11/assets/font/syne-800-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="cine" id="cine" aria-label="Vom Entwurf bis auf die Straße">
+  <div class="stage" id="stage">
+    <img class="first" id="first" src="assets/still/k0.webp" srcset="assets/still/k0-m.webp 1440w, assets/still/k0.webp 2720w" sizes="150vw" alt="">
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <div id="road" role="group" aria-label="Projekte">
+      <article class="pc" style="--c:255,122,0"><i class="glow"></i><canvas width="960" height="720" data-v="assets/video/case-innova.mp4" data-p="assets/video/case-innova.jpg" aria-hidden="true"></canvas><div class="cap"><h3>Innova Consult</h3><p>Bauberatung, Projektmanagement, Projektumsetzung</p></div></article>
+      <article class="pc" style="--c:226,32,38"><i class="glow"></i><canvas width="960" height="720" data-v="assets/video/case-allerhand.mp4" data-p="assets/video/case-allerhand.jpg" aria-hidden="true"></canvas><div class="cap"><h3>Allerhand Gartencenter</h3><p>Digitale Blütezeit für Allerhand</p></div></article>
+      <article class="pc" style="--c:120,190,225"><i class="glow"></i><canvas width="960" height="720" data-v="assets/video/case-befamed.mp4" data-p="assets/video/case-befamed.jpg" aria-hidden="true"></canvas><div class="cap"><h3>BeFaMed</h3><p>Ihr Partner für professionelle Wundversorgung</p></div></article>
+    </div>
+
+    <div id="finder" aria-hidden="true"><i class="c1"></i><i class="c2"></i><i class="c3"></i><i class="c4"></i><b id="focus"></b></div>
+    <div id="prints" aria-hidden="true"><img src="assets/still/foto-1.webp" alt="" width="600" height="400" loading="lazy"><img src="assets/still/foto-2.webp" alt="" width="600" height="400" loading="lazy"></div>
+
+    <ul id="net">
+      <li><span>Instagram Werbung</span></li><li><span>SEO</span></li><li><span>Meta Business Suite</span></li><li><span>Facebook &amp; Google Ads</span></li><li><span>Influencer Marketing</span></li>
+    </ul>
+    <svg id="ring" aria-hidden="true"><g id="ringG"><path id="rTick"/><path id="rBase"/><path id="rArc"/></g></svg>
+
+    <section class="card" id="k1"><h2 id="leistungen" tabindex="-1">Grafikdesign</h2><p>Grafikdesign ist essenziell für eine erfolgreiche Online-Präsenz, denn es zieht Kunden an und stärkt die Markenidentität.</p><a href="https://vm-wa.de/grafikdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="card" id="k2"><h2>Foto und Video</h2><p>Ein Business-Fotoshooting hebt die Marke hervor und schafft Vertrauen. Hochwertige Bilder tragen Ihre Botschaft auf Webseiten, in Marketingmaterialien und in sozialen Medien.</p></section>
+    <section class="card" id="k3"><h2><span>Webdesign und</span> <span>Web&shy;entwicklung</span></h2><p>Ein professionelles Webdesign mit WordPress bietet unzählige Möglichkeiten. Von der Landingpage bis zur komplexen Webanwendung, zu transparenten Preisen.</p><a href="https://vm-wa.de/webdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="card" id="k4"><h2>Soziale Netzwerke</h2><p>Gezielte Instagram Werbung, Meta Business Suite, Facebook und Google Ads.</p><a href="https://vm-wa.de/soziale-netzwerke/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="card" id="k5"><h2><span class="num">360</span>-Grad-Marketing</h2><p>Lösungen, die alle Aspekte des modernen Marketings abdecken, von SEO bis Influencer Marketing. Maßgeschneiderte Strategien für Ihre Sichtbarkeit im Netz.</p></section>
+
+    <div class="below on" id="intro"><h1>Ihre Intension,<br>unsere Motivation</h1><p>Eine Agentur, die eine breite Palette hochwertiger Dienstleistungen zu angemessenen Preisen anbietet.</p></div>
+    <div class="below" id="outro"><p class="h">Alles aus einer Hand.<br>In einer Werkstatt.</p><a class="cta" href="#kontakt">Projekt starten</a></div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+
+    <div id="flash" aria-hidden="true"></div>
+    <div id="cut" aria-hidden="true"></div>
+
+    <div class="header-scrim"></div>
+    <header class="site-header">
+      <a class="site-logo" href="#cine" data-s="0"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="V&amp;M Werbeagentur" width="120" height="34"></a>
+      <nav class="site-nav" aria-label="Hauptmenü"><a href="#cine" data-s="0">Intro</a><a href="#leistungen" data-s="1950">Leistungen</a><a href="#road" data-s="9280">Projekte</a><a href="#kontakt">Kontakt</a></nav>
+      <a class="header-cta" href="#kontakt">Projekt starten</a>
+      <button class="burger" id="burger" type="button" aria-label="Menü" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
+    </header>
+    <nav class="drawer" id="drawer" aria-label="Menü"><a href="#cine" data-s="0">Intro</a><a href="#leistungen" data-s="1950">Leistungen</a><a href="#road" data-s="9280">Projekte</a><a href="#kontakt">Kontakt</a></nav>
+    <nav class="rail" id="rail" aria-label="Stationen">
+      <a href="#leistungen" data-s="1950"><span>Grafik</span><i></i></a>
+      <a href="#k2" data-s="4850"><span>Foto</span><i></i></a>
+      <a href="#k3" data-s="7150"><span>Web</span><i></i></a>
+      <a href="#road" data-s="9280"><span>Projekte</span><i></i></a>
+      <a href="#k4" data-s="12950"><span>Social</span><i></i></a>
+      <a href="#k5" data-s="14300"><span>360°</span><i></i></a>
+    </nav>
+  </div>
+</section>
+<section class="kontakt" id="kontakt">
+  <h2>Nehmen Sie Kontakt auf</h2>
+  <p><a href="tel:+491635154355">+49 163 5154355</a><a href="mailto:info@vm-wa.de">info@vm-wa.de</a></p>
+  <a class="cta" href="mailto:info@vm-wa.de">Projekt starten</a>
+</section>
+<footer class="foot"><span>V&amp;M Werbeagentur · Entwurf V19 «Die Idee fährt los» · Film KI-generiert</span><a href="../vm-wa-v11/">Alle Entwürfe</a></footer>
+</main>
+<script src="js/film.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
