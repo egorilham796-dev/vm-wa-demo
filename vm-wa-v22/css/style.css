@@ -1,0 +1,204 @@
+@font-face{font-family:Syne;font-weight:800;font-display:swap;src:url(../../vm-wa-v11/assets/font/syne-800-latin.woff2) format('woff2')}
+@font-face{font-family:Syne;font-weight:700;font-display:swap;src:url(../../vm-wa-v11/assets/font/syne-700-latin.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(../../vm-wa-v11/assets/font/poppins-400-latin.woff2) format('woff2')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(../../vm-wa-v11/assets/font/poppins-500-latin.woff2) format('woff2')}
+:root{--ink:#13110F;--paper:#F4F4F4;--lime:#D7F908;--soft:#D9D6D0;--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box}
+html{background:var(--lime)}
+body{margin:0;background:#000;color:var(--paper);font-family:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img,video,canvas{display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+h2:focus{outline:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+.cine{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;isolation:isolate;background:#000}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0}
+.live #gl{opacity:1}
+.first{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.live .first{visibility:hidden}
+
+/* первый экран: строка в небе стоит над словом MOTIVATION из камня и читается вместе с ним */
+.sky{position:absolute;z-index:5;left:0;right:0;top:15.5vh;text-align:center;opacity:0;visibility:hidden;transform:translate3d(0,-26px,0);transition:opacity .35s ease,transform .5s ease,visibility 0s .5s}
+.sky.on{opacity:1;visibility:visible;transform:none;transition:opacity .9s var(--out),transform 1s var(--out)}
+.sky h1{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:min(4.02vw,8.4vh);line-height:1.04;letter-spacing:-.012em;white-space:nowrap}
+.ground{position:absolute;z-index:5;left:max(24px,6vw);bottom:max(30px,5vh);width:26vw;opacity:0;visibility:hidden;transform:translate3d(0,24px,0);transition:opacity .3s ease,transform .45s ease,visibility 0s .45s}
+.ground.on{opacity:1;visibility:visible;transform:none;transition:opacity .8s var(--out) .1s,transform .9s var(--out) .1s}
+.ground p{margin:0;color:var(--paper);font-size:clamp(15px,1.04vw,26px);line-height:1.5;text-wrap:balance;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+
+/* тексты станций стоят в чёрном небе, строки приходят друг за другом */
+.card{position:absolute;z-index:5;left:max(24px,6vw);top:15.5vh;width:25vw;visibility:hidden;transition:visibility 0s .4s}
+.card>*{opacity:0;transform:translate3d(0,26px,0);transition:opacity .3s ease,transform .4s ease}
+.card.on{visibility:visible;transition-delay:0s}
+.card.on>*{opacity:1;transform:none;transition:opacity .7s var(--out),transform .9s var(--out)}
+.card.on>:nth-child(2){transition-delay:.09s}
+.card.on>:nth-child(3){transition-delay:.18s}
+.card h2{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.5vw,4.6rem);line-height:1;letter-spacing:-.01em;text-wrap:balance}
+.card .num{font-family:Poppins;font-weight:500;-webkit-text-stroke:.045em currentColor;letter-spacing:-.01em}
+.card p{margin:18px 0 0;color:var(--soft);font-size:clamp(1rem,1.06vw,1.75rem);line-height:1.52;text-wrap:pretty}
+.card a{display:inline-flex;align-items:center;gap:8px;margin-top:16px;min-height:44px;font-size:clamp(1rem,1.02vw,1.65rem);font-weight:500;text-decoration:none}
+.card a i{font-style:normal;color:var(--lime);transition:transform .3s var(--out)}
+.card a:hover i{transform:translate(3px,-3px)}
+#k1{width:27vw}
+#k2{width:22vw}
+#k3{left:auto;right:max(24px,5vw);top:11.5vh;width:31vw}
+#k3 h2{font-size:clamp(1.2rem,1.95vw,3.7rem)}
+#k3 h2 span{display:block}
+#k5{width:20.5vw}
+#k5 h2{font-size:clamp(1.4rem,2.2vw,4.1rem)}
+
+/* подписи проектов держатся за нижний край своего экрана */
+#road{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.pc{position:absolute;left:0;top:0;width:max-content;max-width:25vw;opacity:0;visibility:hidden}
+.pc h3{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(19px,1.6vw,44px);line-height:1.04;text-shadow:0 1px 16px rgba(0,0,0,.7)}
+.pc p{margin:7px 0 0;color:var(--paper);font-size:clamp(15px,1vw,26px);line-height:1.42;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.8)}
+.tall .pc h3,.tall .pc p,.tall .ground p{text-shadow:0 0 24px #000,0 1px 4px #000a}
+
+.lift{position:absolute;z-index:5;inset:0;margin:0;display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,2.6vw);font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(1.2rem,3.3vw,6.2rem);line-height:.98;letter-spacing:-.01em;pointer-events:none;visibility:hidden;transition:visibility 0s .4s}
+.lift span{opacity:0;transform:translate3d(-40px,0,0);transition:opacity .3s,transform .4s}
+.lift span+span{transform:translate3d(40px,0,0);text-align:right}
+.lift.on{visibility:visible;transition-delay:0s}
+.lift.on span{opacity:1;transform:none;transition:opacity .7s var(--out),transform 1s var(--out)}
+.lift.on span+span{transition-delay:.18s}
+
+/* узкое окно: рядом с солнцем места нет, надпись стоит на нём */
+.mid .lift.lift{flex-direction:row;align-items:center;justify-content:center;gap:.32em;padding:0 20px;top:68vh;bottom:auto;color:var(--ink);font-size:min(4.4vw,3.4rem);white-space:nowrap}
+.mid .lift br{display:none}
+.tall.mid .lift.lift{flex-direction:column;gap:0;top:auto;bottom:24px;bottom:calc(100lvh - 100svh + 24px);color:var(--paper);font-size:clamp(1.7rem,8.4vw,4.2rem);text-shadow:0 0 24px #000}
+
+/* конец пути: солнце во весь экран, на нём контакты */
+.end{position:absolute;inset:0;z-index:6;color:var(--ink);visibility:hidden}
+.end .car{position:absolute;left:0;top:0;height:auto;visibility:hidden}
+.end.still .car{visibility:visible;animation:float 5.2s ease-in-out infinite}
+@keyframes float{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -1.3vh;rotate:-.9deg}}
+.endtext{position:absolute;left:24px;right:24px;top:47vh;text-align:center;opacity:0;visibility:hidden;transform:translate3d(0,34px,0);transition:opacity .25s,transform .35s,visibility 0s .35s}
+.endtext.on{opacity:1;visibility:visible;transform:none;transition:opacity .7s var(--out),transform .9s var(--out)}
+.endtext h2{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(28px,5vw,6.4rem);line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.endtext p{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 34px;margin:24px 0 28px;font-size:clamp(1.05rem,1.25vw,2rem);font-weight:500}
+.endtext p a{padding:8px 0;text-decoration:none;border-bottom:2px solid transparent}
+.endtext p a:hover{border-color:var(--ink)}
+.end :focus-visible,.lime .site-header :focus-visible{outline-color:var(--ink)}
+.cta{display:inline-flex;align-items:center;min-height:clamp(54px,3.7vw,88px);padding:0 2em;font-size:clamp(1rem,1.1vw,1.75rem);border-radius:999px;background:var(--ink);color:var(--paper);font-weight:500;text-decoration:none;transition:background .25s,color .25s}
+.cta:hover{background:#fff;color:var(--ink)}
+
+/* спидометр отвечает на скорость прокрутки */
+.tacho{position:absolute;z-index:5;right:max(24px,5vw);bottom:max(30px,5vh);display:grid;grid-template-columns:auto auto;align-items:baseline;justify-content:end;gap:0 8px;text-shadow:0 1px 14px rgba(0,0,0,.6);transition:opacity .4s}
+.tacho b{min-width:3ch;text-align:right;font-weight:500;font-size:clamp(26px,2.3vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.tacho span{font-size:clamp(14px,.98vw,24px);color:var(--soft)}
+.tacho i{grid-column:1/3;height:2px;margin-top:10px;width:clamp(120px,10vw,230px);background:linear-gradient(90deg,var(--lime),var(--lime));background-color:rgba(255,255,255,.2);background-size:0 100%;background-repeat:no-repeat}
+.hint{position:absolute;z-index:5;left:50%;bottom:30px;width:1px;height:46px;background:rgba(255,255,255,.25);overflow:hidden;transition:opacity .3s}
+.hint i{position:absolute;left:0;top:0;width:1px;height:18px;background:var(--lime);animation:drop 1.9s var(--out) infinite}
+@keyframes drop{from{transform:translateY(-18px)}to{transform:translateY(46px)}}
+#flash{position:absolute;inset:0;z-index:10;opacity:0;pointer-events:none;background:radial-gradient(75% 90% at 50% 46%,#fff 0%,rgba(255,255,255,.9) 34%,rgba(255,255,255,.25) 100%)}
+#cut{position:absolute;inset:0;z-index:11;background:#000;opacity:0;pointer-events:none;transition:opacity .2s ease}
+
+/* шапка и шкала */
+.site-header{position:absolute;z-index:9;top:0;left:0;right:0;display:grid;grid-template-columns:minmax(180px,1fr) auto minmax(180px,1fr);align-items:center;gap:32px;padding:22px max(24px,2.6vw);transition:color .3s}
+.site-header::before{content:'';position:absolute;z-index:-1;inset:0 0 auto;height:150%;background:linear-gradient(#000c,#0009 45%,#0000);opacity:0;transition:opacity .35s;pointer-events:none}
+.alley .site-header::before{opacity:1}
+.site-logo{justify-self:start}
+.site-logo img{height:clamp(34px,2.3vw,56px);width:auto;transition:filter .3s}
+.site-nav{display:flex;justify-content:center;gap:clamp(20px,2.4vw,42px)}
+.site-nav a{padding:12px 0;font-size:clamp(15px,.98vw,24px);text-decoration:none;transition:color .2s}
+.site-nav a:hover{color:var(--lime)}
+.header-cta{justify-self:end;display:inline-flex;align-items:center;min-height:clamp(46px,3.1vw,76px);padding:0 1.6em;border-radius:999px;background:var(--lime);color:var(--ink);font-weight:500;font-size:clamp(15px,.98vw,24px);text-decoration:none;transition:background .25s,color .25s}
+.header-cta:hover{background:#fff}
+.site-nav a.ink,.burger.ink{color:var(--ink)}
+.site-nav a.ink:hover{color:#5a6600}
+.site-logo.ink img{filter:brightness(0)}
+.header-cta.ink{background:var(--ink);color:var(--paper)}
+.rail{position:absolute;z-index:9;right:max(20px,1.8vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+.rail.on{opacity:1;visibility:visible;transition-delay:0s}
+.rail a{display:flex;align-items:center;gap:24px;padding:9px 6px;font-size:clamp(13px,.86vw,21px);text-decoration:none;color:var(--soft)}
+.rail a span{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.rail a i{width:18px;height:2px;background:rgba(244,244,244,.5);transition:background .3s,transform .3s;transform-origin:100% 50%}
+.rail:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a.on{color:#fff}
+.rail a.on i{background:var(--lime);transform:scaleX(1.7)}
+
+.foot{position:relative;display:flex;justify-content:space-between;gap:20px;padding:20px max(24px,2.6vw) 24px;background:var(--lime);color:var(--ink);font-size:13px}
+.foot a{padding:4px 0}
+
+/* вертикальный экран */
+.burger,.drawer{display:none}
+.tall .site-nav,.tall .rail,.tall .tacho{display:none}
+.tall .site-header{grid-template-columns:1fr auto auto;gap:10px;padding:16px 14px 16px 20px}
+.header-cta,.cta{white-space:nowrap}
+.tall .burger.ink:not(.menu *){color:var(--ink)}
+.tall .burger{display:grid;place-content:center;gap:7px;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer}
+.tall .burger:not(.ink),.menu .burger{color:var(--paper)}
+.burger i{display:block;width:24px;height:2px;background:currentColor;transition:transform .3s var(--out)}
+.menu .burger i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.menu .burger i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.tall .drawer{position:absolute;inset:0;z-index:8;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 24px;background:rgba(0,0,0,.94);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.tall.menu .drawer{opacity:1;visibility:visible;transition-delay:0s}
+.menu .burger.burger{color:var(--paper)}
+.menu .site-logo img{filter:none!important}
+.drawer a{padding:10px 0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(1.6rem,7.6vw,3.6rem);line-height:1.05;text-decoration:none}
+.tall .sky{top:max(96px,14.5vh)}
+.tall .sky h1{font-size:min(8.1vw,5.4vh);white-space:normal}
+.tall .sky h1 span:not(.vh){display:block}
+.tall .ground,.tall .pc{left:24px;right:24px;top:auto;bottom:28px;bottom:calc(100lvh - 100svh + 28px);width:auto;max-width:none;text-align:center}
+.tall .ground p,.tall .pc p{max-width:420px;margin-inline:auto}
+.tall :is(#k1,#k2,#k3,#k4,#k5){left:24px;right:24px;top:max(88px,11.4vh);width:auto;max-width:620px}
+.tall :is(#k1,#k2,#k3,#k4,#k5) h2{font-size:clamp(1.55rem,6.5vw,3.2rem)}
+.tall .card p{margin-top:12px;line-height:1.46}
+.tall .card a{margin-top:6px}
+.tall #k3.card h2{font-size:clamp(1.05rem,5.1vw,2.6rem)}
+.tall #k4.card{right:max(24px,34vw)}
+.tall .hint{display:none}
+.tall .pc h3{font-size:clamp(20px,5.6vw,38px)}
+.tall .lift br{display:none}
+.tall .lift span+span{text-align:left}
+.tall .lift{align-items:flex-start;justify-content:flex-start;flex-direction:column;gap:4px;padding:max(92px,12vh) 24px 0;font-size:clamp(2rem,10.4vw,5rem)}
+.tall .endtext{top:53vh}
+.tall .endtext h2{font-size:clamp(22px,7.2vw,4.4rem)}
+.tall .endtext p{flex-direction:column;align-items:center;margin:16px 0 20px}
+
+/* планшет стоя и невысокий телефон: неба над картинкой нет, тексты плотнее, «Webdesign» уходит вниз */
+.low .sky{top:max(84px,8.5vh)}
+.low .sky h1{font-size:min(7.4vw,4.7vh)}
+.low :is(#k1,#k2,#k4,#k5){top:84px}
+.low :is(#k1,#k2,#k4,#k5) h2{font-size:clamp(1.55rem,5vw,2.7rem)}
+.low #k4.card{right:44vw}
+.low #k3{top:auto;bottom:28px;bottom:calc(100lvh - 100svh + 28px);max-width:none;text-align:center}
+.low #k3.card h2{font-size:clamp(1rem,4.7vw,2.4rem)}
+
+@media (max-width:599px){
+  .low .site-header{padding-block:10px}
+  .low :is(#k1,#k2,#k4,#k5){top:68px}
+  .low :is(#k1,#k2,#k4,#k5) h2{font-size:clamp(1.2rem,5.6vw,1.6rem)}
+  .low .card p{margin-top:7px;font-size:.92rem;line-height:1.36}
+  .low .card a{margin-top:0;min-height:38px;font-size:.95rem}
+  .low #k4.card{right:36vw}
+  .low .sky{top:74px}
+  .low .sky h1{font-size:min(7.4vw,4.4vh)}
+  .low .endtext{top:50vh}
+  .low #k3 p{display:none}
+  .low .card:not(#k3)::before{content:'';position:absolute;z-index:-1;inset:-80px -24px -26px;background:linear-gradient(#000c 62%,#0000);transform:none}
+  .low .header-cta{padding:0 1.15em}
+}
+
+/* телефон боком */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+  .site-header{grid-template-columns:auto 1fr auto;gap:20px;padding:10px 20px}
+  .header-cta{min-height:40px}
+  .sky{top:17vh}
+  .card,#k3{top:19vh;width:30vw}
+  .card h2,#k3 h2,#k5 h2{font-size:1.15rem}
+  #k3{right:20px;width:auto}
+  #k3 h2{font-size:.98rem}
+  #k3 p{display:none}
+  #k3 a{min-height:32px}
+  .card p{margin-top:8px;font-size:.82rem;line-height:1.4}
+  .card a{margin-top:2px;font-size:.86rem}
+  .hint,.rail,.pc p,.ground{display:none}
+  .pc h3{font-size:.95rem}
+  .tacho b{font-size:20px}
+  .endtext{top:44vh}
+  .endtext p{margin:8px 0 10px}
+  .cta{min-height:44px}
+}
+@media (max-width:560px){.foot{flex-direction:column;gap:6px}}
+@media (prefers-reduced-motion:reduce){.hint i,.end.still .car{animation:none}.card>*,.sky,.ground,.lift span,.endtext{transition-duration:.01s!important;transition-delay:0s!important}}
