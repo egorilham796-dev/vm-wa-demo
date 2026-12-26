@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f2ed">
+  <title>V&amp;M Werbeagentur · Ins Rollen</title>
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="preload" as="font" href="assets/font/syne-800-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/font/poppins-400-latin.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+  <script>document.documentElement.classList.add('loading')</script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true"><defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v19m-8-8 8 8 8-8"/></symbol>
+  </defs></svg>
+  <header>
+    <a class="brand" href="#intro" aria-label="V&M Werbeagentur"><img src="assets/img/vm-logo.svg" alt="V&M Werbeagentur"></a>
+    <nav id="menu" aria-label="Hauptnavigation">
+      <a href="#intro" aria-current="location">Intro</a>
+      <a href="#graphic">Leistungen</a>
+      <a href="#innova">Projekte</a>
+      <a href="#contact">Kontakt</a>
+    </nav>
+    <a class="pill" href="#contact">Projekt starten <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <button id="burger" aria-label="Menü" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </header>
+  <main>
+    <div id="stage">
+      <canvas aria-hidden="true"></canvas>
+      <section id="intro">
+        <h1 aria-label="Ihre Intension, unsere Motivation">Ihre Intension, <span>unsere</span><span class="word"> Motivation</span></h1>
+      </section>
+      <section id="graphic">
+        <h2>Grafikdesign</h2>
+        <p>Grafikdesign ist essenziell für eine erfolgreiche Online-Präsenz, denn es zieht Kunden an und stärkt die Markenidentität.</p>
+        <a class="more" href="https://vm-wa.de/grafikdesign/">Mehr erfahren <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="photo">
+        <h2>Foto und Video</h2>
+        <p>Ein Business-Fotoshooting hebt die Marke hervor und schafft Vertrauen.</p>
+      </section>
+      <section id="web">
+        <h2>Webdesign und Webentwicklung</h2>
+        <p>Von der Landingpage bis zur komplexen Webanwendung, zu transparenten Preisen.</p>
+        <a class="more" href="https://vm-wa.de/webdesign/">Mehr erfahren <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </section>
+      <section id="innova" class="project">
+        <h2>Projekte</h2>
+        <img src="assets/video/case-innova.jpg" alt="Innova Consult" width="1200" height="900">
+        <h3>Innova Consult</h3>
+        <p>Bauberatung, Projektmanagement, Projektumsetzung</p>
+      </section>
+      <section id="allerhand" class="project">
+        <h2>Projekte</h2>
+        <img src="assets/video/case-allerhand.jpg" alt="Allerhand Gartencenter" width="800" height="604">
+        <h3>Allerhand Gartencenter</h3>
+        <p>Digitale Blütezeit für Allerhand</p>
+      </section>
+      <section id="befamed" class="project">
+        <h2>Projekte</h2>
+        <img src="assets/video/case-befamed.jpg" alt="BeFaMed" width="1200" height="900">
+        <h3>BeFaMed</h3>
+        <p>Ihr Partner für professionelle Wundversorgung</p>
+      </section>
+      <section id="social">
+        <h2>Soziale Netzwerke</h2>
+        <p>Gezielte Instagram Werbung, Meta Business Suite, Facebook und Google Ads.</p>
+        <a class="more" href="https://vm-wa.de/soziale-netzwerke/">Mehr erfahren <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <ul><li>Instagram Werbung</li><li>Meta Business Suite</li><li>Facebook &amp; Google Ads</li><li>SEO</li><li>Influencer Marketing</li></ul>
+      </section>
+      <section id="marketing">
+        <h2><span>360</span>-Grad-<wbr>Marketing</h2>
+        <p>Lösungen, die alle Aspekte des modernen Marketings abdecken, von SEO bis Influencer Marketing.</p>
+      </section>
+      <div id="final"><a href="#contact" class="pill">Projekt starten <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <section id="contact">
+        <h2>Nehmen Sie<br>Kontakt auf</h2>
+        <a href="tel:+491635154355">+49 163 5154355</a>
+        <a href="mailto:info@vm-wa.de">info@vm-wa.de</a>
+        <a class="pill" href="mailto:info@vm-wa.de">Projekt starten <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <footer><span>V&amp;M Werbeagentur · Entwurf V24 «Ins Rollen»</span>
+          <a href="../vm-wa-v11/">Alle Entwürfe <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </footer>
+      </section>
+      <div class="transport">
+        <div class="meter" aria-hidden="true"><i></i></div>
+        <a class="next round" href="#graphic" aria-label="Leistungen"><svg aria-hidden="true"><use href="#down"/></svg></a>
+        <button class="pause round" aria-label="Animation anhalten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="stop" d="M8 5v14m8-14v14"/><path class="play" d="M7 5v14l11-7z"/></svg></button>
+      </div>
+    </div>
+  </main>
+  <div id="dip"></div>
+  <div id="loader" role="status" aria-label="Lädt"><i></i></div>
+  <script type="module">
+    import('./js/main.js').catch(error=>{
+      console.error(error)
+      document.documentElement.classList.remove('loading','cinema')
+    })
+  </script>
+</body>
+</html>
