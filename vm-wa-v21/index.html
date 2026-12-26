@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V&amp;M Werbeagentur - Von der Skizze auf die Straße</title>
+<meta name="description" content="Eine Skizze wird zum Auto, fährt vom Schreibtisch in den Bildschirm und durch die Nacht. Sie steuern die Fahrt mit dem Scrollen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B0C0C">
+<link rel="icon" href="../vm-wa-v11/assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/still/p0.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/still/k0.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="font" type="font/woff2" href="../vm-wa-v11/assets/font/syne-800-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="cine" id="cine" aria-label="Von der Skizze auf die Straße">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/still/p0.webp"><img class="first" id="first" src="assets/still/k0.webp" alt=""></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- am Schreibtisch spricht der Monitor: Titel und Leistungen stehen auf seinem Bildschirm -->
+    <div class="mon hero on" id="intro"><h1><span>Ihre</span> <span>Intension,</span> <span>unsere</span> <span>Motivation</span></h1><p>Eine Agentur, die eine breite Palette hochwertiger Dienstleistungen zu angemessenen Preisen anbietet.</p></div>
+    <div class="idle" id="idle" aria-hidden="true"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="" width="120" height="34"></div>
+    <section class="mon card" id="k1"><h2 id="leistungen" tabindex="-1">Grafikdesign</h2><div><p>Grafikdesign ist essenziell für eine erfolgreiche Online-Präsenz, denn es zieht Kunden an und stärkt die Markenidentität.</p><a href="https://vm-wa.de/grafikdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></div></section>
+    <section class="mon card" id="k2"><h2><span>Webdesign und</span> <span>Webentwicklung</span></h2><div><p>Von der Landingpage bis zur komplexen Webanwendung, zu transparenten Preisen.</p><a href="https://vm-wa.de/webdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></div></section>
+    <section class="mon card" id="k3"><h2>Foto und Video</h2><div><p>Ein Business-Fotoshooting hebt die Marke hervor und schafft Vertrauen.</p></div></section>
+    <div id="finder" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+
+    <div id="road" role="group" aria-label="Projekte">
+      <article class="pc"><img data-src="assets/video/case-innova.jpg" alt=""><h3>Innova Consult</h3><p>Bauberatung, Projektmanagement, Projektumsetzung</p></article>
+      <article class="pc"><img data-src="assets/video/case-allerhand.jpg" alt=""><h3>Allerhand Gartencenter</h3><p>Digitale Blütezeit für Allerhand</p></article>
+      <article class="pc"><img data-src="assets/video/case-befamed.jpg" alt=""><h3>BeFaMed</h3><p>Ihr Partner für professionelle Wundversorgung</p></article>
+    </div>
+
+    <section class="sky card" id="k4"><h2>Soziale Netzwerke</h2><div><p>Gezielte Instagram Werbung, Meta Business Suite, Facebook und Google Ads.</p><a href="https://vm-wa.de/soziale-netzwerke/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></div></section>
+    <div id="pins" aria-hidden="true"></div>
+    <section class="sky card" id="k5"><h2><span class="num">360</span>-Grad-<wbr>Marketing</h2><div><p>Lösungen, die alle Aspekte des modernen Marketings abdecken, von SEO bis Influencer Marketing.</p></div></section>
+    <div class="sign" id="sign" aria-hidden="true"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="" width="120" height="34"></div>
+
+    <section class="end" id="end">
+      <div class="endtext"><h2 id="kontakt" tabindex="-1">Nehmen Sie Kontakt auf</h2>
+      <p><a href="tel:+491635154355">+49 163 5154355</a><a href="mailto:info@vm-wa.de">info@vm-wa.de</a></p>
+      <a class="cta" href="mailto:info@vm-wa.de">Projekt starten</a></div>
+      <img class="next" id="next" src="assets/still/skizze.webp" alt="" width="1800" height="551">
+    </section>
+
+    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+    <div id="flash" aria-hidden="true"></div>
+    <div id="cut" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="site-logo" href="#cine" data-q="0"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="V&amp;M Werbeagentur" width="120" height="34"></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer"><span>Menü</span><i></i></button>
+      <a class="header-cta" href="#kontakt" data-go="kontakt">Projekt starten</a>
+    </header>
+    <nav class="drawer" id="drawer" aria-label="Hauptmenü"><a href="#cine" data-q="0">Intro</a><a href="#leistungen" data-go="grafik">Leistungen</a><a href="#road" data-go="projekte">Projekte</a><a href="#kontakt" data-go="kontakt">Kontakt</a></nav>
+    <nav class="rail" id="rail" aria-label="Stationen">
+      <a href="#leistungen" data-go="grafik"><span>Grafik</span><i></i></a>
+      <a href="#k2" data-go="web"><span>Web</span><i></i></a>
+      <a href="#k3" data-go="foto"><span>Foto</span><i></i></a>
+      <a href="#road" data-go="projekte"><span>Projekte</span><i></i></a>
+      <a href="#k4" data-go="social"><span>Social</span><i></i></a>
+      <a href="#k5" data-go="rund"><span>360°</span><i></i></a>
+    </nav>
+  </div>
+</section>
+<footer class="foot"><span>V&amp;M Werbeagentur · Entwurf V21 «Von der Skizze auf die Straße» · Film KI-generiert</span><a href="../vm-wa-v11/">Alle Entwürfe</a></footer>
+</main>
+<script src="js/film.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
