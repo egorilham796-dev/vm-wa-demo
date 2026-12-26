@@ -3,6 +3,9 @@ import {cameraPath,cues,cueAlpha,clamp,zone,ballAt,phones,pin,screenScale,smooth
 import {marble,lighting,viewHeight} from './studio.js'
 import {build} from './machines.js'
 
+/* мягкая тень со своим сравнением глубины: аппаратного (sampler2DShadow) нет, например, в симуляторе iOS, и там всё под светом уходило в тень */
+{ const C=T.ShaderChunk, H=/float depth = textureLod\( shadowMap, shadowCoord\.xy, 0\.0 \)\.r;[\s\S]*?#endif/; if(H.test(C.shadowmap_pars_fragment)) C.shadowmap_pars_fragment=C.shadowmap_pars_fragment.replace(H,'vec2 g = shadowCoord.xy * shadowMapSize / 1.5 - .5, b = floor(g), f = g - b; float s = 0.; for (int y = -1; y < 3; y++) for (int x = -1; x < 3; x++) { vec2 w = vec2(x < 0 ? 1. - f.x : x > 1 ? f.x : 1., y < 0 ? 1. - f.y : y > 1 ? f.y : 1.); s += w.x * w.y * step(shadowCoord.z, textureLod(shadowMap, (b + vec2(x, y) + .5) * 1.5 / shadowMapSize, 0.).r); } shadow = s / 9.;') }
+
 const $=s=>document.querySelector(s)
 const root=document.documentElement,stage=$('#stage'),canvas=$('canvas'),main=$('main')
 const final=$('#final'),dip=$('#dip')
@@ -324,7 +327,7 @@ async function init(){
   for(let i=0;i<sections.length;i++)setActive(i,false)
   renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:false})
   renderer.clippingPlanes=[new T.Plane(new T.Vector3(0,1,0),.001)]
-  renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=T.PCFShadowMap
+  renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=T.BasicShadowMap
   renderer.debug.onShaderError=(gl,program,vs,fs)=>{
     console.error(gl.getProgramInfoLog(program),gl.getShaderInfoLog(vs),gl.getShaderInfoLog(fs))
     fallback()

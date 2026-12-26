@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V&amp;M Werbeagentur - Der rote Faden</title>
+<meta name="description" content="Eine einzige Linie führt durch die ganze Seite: Sie wird Auto, Kamera, Browserfenster und Herz. Ein Astronaut fliegt ihr nach, Sie steuern mit dem Scrollen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="../vm-wa-v11/assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/st/s0v.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/st/s0.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="font" type="font/woff2" href="../vm-wa-v11/assets/font/syne-800-latin.woff2" crossorigin>
+<link rel="preload" as="fetch" href="assets/astro.glb" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="cine" id="cine" aria-label="Der rote Faden">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/st/s0v.webp"><img class="first" id="first" src="assets/st/s0.webp" alt=""></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="shade" id="shade"></div>
+
+    <div class="fly hero" id="intro"><h1><span>Ihre</span> <span>Intension,</span> <span>unsere</span> <span>Motivation</span></h1><p>Eine Agentur, die eine breite Palette hochwertiger Dienstleistungen zu angemessenen Preisen anbietet.</p></div>
+    <section class="fly card" id="k1"><h2 class="mid" id="leistungen" tabindex="-1">Grafikdesign</h2><p>Grafikdesign ist essenziell für eine erfolgreiche Online-Präsenz, denn es zieht Kunden an und stärkt die Markenidentität.</p><a href="https://vm-wa.de/grafikdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="fly card" id="k2"><h2>Foto und Video</h2><p>Ein Business-Fotoshooting hebt die Marke hervor und schafft Vertrauen.</p></section>
+    <section class="fly card" id="k3"><h2 class="long">Webdesign und Web&shy;entwicklung</h2><p>Von der Landingpage bis zur komplexen Webanwendung, zu transparenten Preisen.</p><a href="https://vm-wa.de/webdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <article class="fly card" id="p1"><h3 id="projekte" tabindex="-1">Innova Consult</h3><p>Bauberatung, Projektmanagement, Projektumsetzung</p></article>
+    <article class="fly card" id="p2"><h3>Allerhand Garten&shy;center</h3><p>Digitale Blütezeit für Allerhand</p></article>
+    <article class="fly card" id="p3"><h3>BeFaMed</h3><p>Ihr Partner für professionelle Wundversorgung</p></article>
+    <section class="fly card" id="k4"><h2>Soziale Netzwerke</h2><p>Gezielte Instagram Werbung, Meta Business Suite, Facebook und Google Ads.</p><a href="https://vm-wa.de/soziale-netzwerke/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="fly card" id="k5"><h2><span class="num">360</span>-Grad-<wbr>Marketing</h2><p>Lösungen, die alle Aspekte des modernen Marketings abdecken, von SEO bis Influencer Marketing.</p></section>
+    <div class="deg" id="deg" aria-hidden="true"><b>0</b>°</div>
+
+    <section class="end" id="end">
+      <div class="endtext"><h2 id="kontakt" tabindex="-1"><span>Nehmen Sie</span> <span>Kontakt auf</span></h2>
+      <p><a href="tel:+491635154355">+49 163 5154355</a><a href="mailto:info@vm-wa.de">info@vm-wa.de</a></p>
+      <a class="cta" href="mailto:info@vm-wa.de">Projekt starten</a></div>
+    </section>
+
+    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+    <div id="cut" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="site-logo" href="#cine" data-q="0"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="V&amp;M Werbeagentur" width="120" height="34"></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer"><span>Menü</span><i></i></button>
+      <a class="header-cta" href="#kontakt" data-go="kontakt">Projekt starten</a>
+    </header>
+    <nav class="drawer" id="drawer" aria-label="Hauptmenü"><a href="#cine" data-q="0">Intro</a><a href="#leistungen" data-go="grafik">Leistungen</a><a href="#projekte" data-go="projekte">Projekte</a><a href="#kontakt" data-go="kontakt">Kontakt</a></nav>
+    <nav class="rail" id="rail" aria-label="Stationen">
+      <a href="#k1" data-go="grafik"><span>Grafik</span><i></i></a>
+      <a href="#k2" data-go="foto"><span>Foto</span><i></i></a>
+      <a href="#k3" data-go="web"><span>Web</span><i></i></a>
+      <a href="#projekte" data-go="projekte"><span>Projekte</span><i></i></a>
+      <a href="#k4" data-go="social"><span>Social</span><i></i></a>
+      <a href="#k5" data-go="rund"><span>360°</span><i></i></a>
+    </nav>
+  </div>
+</section>
+<footer class="foot"><span>V&amp;M Werbeagentur · Entwurf V25 «Der rote Faden» · 3D-Modell KI-generiert</span><a href="../vm-wa-v11/">Alle Entwürfe</a></footer>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
