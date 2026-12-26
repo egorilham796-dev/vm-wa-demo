@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>V&amp;M Werbeagentur - Vom All ins Pixel</title>
+<meta name="description" content="Ein einziger Flug: vom Helm des Astronauten über Europa bis auf den Schreibtisch der Agentur und in ein einzelnes Pixel. Sie steuern ihn mit dem Scrollen.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#050607">
+<link rel="icon" href="../vm-wa-v11/assets/img/favicon.png">
+<link rel="preload" as="image" href="assets/l/l0v.webp" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="assets/l/l0.webp" media="(min-aspect-ratio:1/1)">
+<link rel="preload" as="font" type="font/woff2" href="../vm-wa-v11/assets/font/syne-800-latin.woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="cine" id="cine" aria-label="Vom All ins Pixel">
+  <div class="stage" id="stage">
+    <picture><source media="(max-aspect-ratio:1/1)" srcset="assets/l/l0v.webp"><img class="first" id="first" src="assets/l/l0.webp" alt=""></picture>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="dot" aria-hidden="true"><i></i><b></b></div>
+
+    <div class="fly hero" id="intro"><h1><span>Ihre Intension,</span> <span>unsere Motivation</span></h1></div>
+    <section class="fly card" id="k1"><h2>Soziale Netzwerke</h2><p>Gezielte Instagram Werbung, Meta Business Suite, Facebook und Google Ads.</p><a href="https://vm-wa.de/soziale-netzwerke/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+    <section class="fly card" id="k2"><h2><span class="num">360</span>-Grad-<wbr>Marketing</h2><p>Lösungen, die alle Aspekte des modernen Marketings abdecken, von SEO bis Influencer Marketing.</p></section>
+    <section class="fly card" id="k3" aria-label="Agentur"><p>Eine Agentur, die eine breite Palette hochwertiger Dienstleistungen zu angemessenen Preisen anbietet.</p></section>
+    <section class="fly card" id="k4"><h2>Foto und Video</h2><p>Ein Business-Fotoshooting hebt die Marke hervor und schafft Vertrauen.</p></section>
+
+    <!-- das Tablet auf dem Tisch: ein Bildschirm, durch den gewischt wird -->
+    <div id="pad"><div id="strip">
+      <section class="sl word"><h2 id="leistungen" tabindex="-1">Grafik&shy;design</h2><p>Grafikdesign ist essenziell für eine erfolgreiche Online-Präsenz, denn es zieht Kunden an und stärkt die Markenidentität.</p><a href="https://vm-wa.de/grafikdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+      <section class="sl word"><h2><span>Webdesign und</span> <span>Web&shy;entwicklung</span></h2><p>Von der Landingpage bis zur komplexen Webanwendung, zu transparenten Preisen.</p><a href="https://vm-wa.de/webdesign/" target="_blank" rel="noopener">Mehr erfahren <i>&#8599;</i></a></section>
+      <article class="sl pc" id="projekte"><video data-n="innova" muted loop playsinline preload="none" poster="assets/video/case-innova.jpg" tabindex="-1" aria-hidden="true"></video><div><h3>Innova Consult</h3><p>Bauberatung, Projektmanagement, Projektumsetzung</p></div></article>
+      <article class="sl pc"><video data-n="allerhand" muted loop playsinline preload="none" poster="assets/video/case-allerhand.jpg" tabindex="-1" aria-hidden="true"></video><div><h3>Allerhand Gartencenter</h3><p>Digitale Blütezeit für Allerhand</p></div></article>
+      <article class="sl pc"><video data-n="befamed" muted loop playsinline preload="none" poster="assets/video/case-befamed.jpg" tabindex="-1" aria-hidden="true"></video><div><h3>BeFaMed</h3><p>Ihr Partner für professionelle Wundversorgung</p></div></article>
+      <div class="sl"></div>
+    </div></div>
+
+    <section class="end" id="end">
+      <div class="endtext"><h2 id="kontakt" tabindex="-1">Nehmen Sie Kontakt auf</h2>
+      <p><a href="tel:+491635154355">+49 163 5154355</a><a href="mailto:info@vm-wa.de">info@vm-wa.de</a></p>
+      <a class="cta" href="mailto:info@vm-wa.de">Projekt starten</a><a class="back" href="#cine" data-q="0">Zurück ins All</a></div>
+      <img class="helm" src="assets/helm.webp" alt="" width="1488" height="1047" loading="lazy">
+    </section>
+
+    <div class="alt" id="alt" aria-hidden="true"></div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i></div>
+    <div id="cut" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="site-logo" href="#cine" data-q="0"><img src="../vm-wa-v11/assets/img/vm-logo.svg" alt="V&amp;M Werbeagentur" width="120" height="34"></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="drawer"><span>Menü</span><i></i></button>
+      <a class="header-cta" href="#kontakt" data-go="kontakt">Projekt starten</a>
+    </header>
+    <nav class="drawer" id="drawer" aria-label="Hauptmenü"><a href="#cine" data-q="0">Intro</a><a href="#leistungen" data-go="grafik">Leistungen</a><a href="#projekte" data-go="projekte">Projekte</a><a href="#kontakt" data-go="kontakt">Kontakt</a></nav>
+    <nav class="rail" id="rail" aria-label="Stationen">
+      <a href="#k1" data-go="social"><span>Social</span><i></i></a>
+      <a href="#k2" data-go="rund"><span>360°</span><i></i></a>
+      <a href="#k3" data-go="agentur"><span>Agentur</span><i></i></a>
+      <a href="#k4" data-go="foto"><span>Foto</span><i></i></a>
+      <a href="#leistungen" data-go="grafik"><span>Grafik</span><i></i></a>
+      <a href="#pad" data-go="web"><span>Web</span><i></i></a>
+      <a href="#projekte" data-go="projekte"><span>Projekte</span><i></i></a>
+    </nav>
+  </div>
+</section>
+<footer class="foot"><span>V&amp;M Werbeagentur · Entwurf V23 «Vom All ins Pixel» · Bilder KI-generiert</span><a href="../vm-wa-v11/">Alle Entwürfe</a></footer>
+</main>
+<script src="js/main.js"></script>
+</body>
+</html>
