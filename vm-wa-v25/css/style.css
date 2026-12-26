@@ -23,7 +23,7 @@ h2:focus{outline:none}
 .hero{left:max(24px,5vw);bottom:max(7.5vh,40px);visibility:visible}
 .hero h1{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;font-size:clamp(34px,min(5.3vw,10vh),9.8rem);line-height:.98;letter-spacing:-.018em}
 .hero span{display:block;white-space:nowrap}
-.hero p{margin:clamp(16px,2.4vh,34px) 0 0;max-width:25em;font-size:clamp(1rem,1.16vw,1.9rem);line-height:1.48;text-wrap:pretty}
+.hero p{margin:clamp(16px,2.4vh,34px) 0 0;max-width:25em;font-size:clamp(1rem,1.16vw,1.9rem);line-height:1.48;text-wrap:balance}
 .card h2,.card h3{margin:0;font-family:Syne;font-weight:800;text-transform:uppercase;line-height:1;letter-spacing:-.01em;hyphens:manual}
 .num{font-family:Poppins;font-weight:500;-webkit-text-stroke:.045em currentColor;letter-spacing:-.01em}
 .card{left:max(24px,5vw);top:0;bottom:0;margin-block:auto;height:fit-content;width:min(31vw,760px)}
