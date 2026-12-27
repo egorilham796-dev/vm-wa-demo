@@ -174,5 +174,6 @@ h2:focus{outline:none}
   .cta{min-height:44px}
   .helm.on{transform:translate(-50%,52%)}
 }
+@media (max-width:350px){.tall .site-header{padding-inline:14px 8px}.tall .site-logo img{height:30px}.tall .header-cta{padding:0 1.05em;font-size:14px}}
 @media (max-width:560px){.foot{flex-direction:column;gap:6px}}
 @media (prefers-reduced-motion:reduce){.hint i,#dot i{animation:none}.endtext,.helm{transition-duration:.01s!important;transition-delay:0s!important}}

@@ -165,7 +165,7 @@ void main(){ vec2 f = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDp
   stars: NOISE + `out vec4 o; uniform vec2 uRes, uP, uTilt; uniform float uDpr, uA, uTime, uE;
 float st(vec2 p, float s, float k){ vec2 g = floor(p / s), f = p / s - g; float h = hash(g + k), r = mix(.35, 1.15, pow(hash(g + k + 3.1), 5.)); vec2 c = vec2(hash(g + k + 7.7), hash(g + k + 1.3)) * .8 + .1; float d = length((f - c) * s); return step(.62, h) * smoothstep(r + .7, r * .4, d) * (.25 + .75 * r) * (.8 + .2 * sin(uTime * (1. + 2. * h) + h * 50.)); }
 void main(){ vec2 f = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr - uP; float v = st(f * (1. - uE * .05) + uTilt * 26. + 900., 46., 0.) * .8 + st(f * (1. - uE * .1) + uTilt * 52. + 700., 92., 5.); o = vec4(vec3(.86, .92, 1.) * v * uA, 1.); }`,
-  pad: LIME + `out vec4 o; uniform vec2 uRes, uP; uniform vec3 uFlat; uniform float uDpr, uA, uCell, uGrid, uFlood, uInk;
+  pad: LIME + `out vec4 o; uniform vec2 uRes, uP; uniform vec3 uFlat; uniform float uDpr, uA, uCell, uGrid, uFlood, uInk; uniform vec4 uWord; uniform sampler2D uTex;
 float box(vec2 d, vec2 h, float r){ vec2 q = abs(d) - h + r; return length(max(q, 0.)) + min(max(q.x, q.y), 0.) - r; }
 void main(){
   vec2 f = vec2(gl_FragCoord.x, uRes.y * uDpr - gl_FragCoord.y) / uDpr - uP, d = vec2(f.x * uFlat.x + f.y * uFlat.y, -f.x * uFlat.y + f.y * uFlat.x) / uFlat.z; float px = .7 / (uFlat.z * uDpr);
@@ -176,6 +176,11 @@ void main(){
     vec2 g = d / uCell + .5, t = fract(g); float w = .8 / (uFlat.z * uDpr * uCell), k = t.x * 3., n = floor(k), v = box(vec2((fract(k) - .5) / 3., t.y - .5), vec2(.128, .44), .045);
     vec3 col = n < .5 ? vec3(1., .22, .12) * .94 : n < 1.5 ? mix(vec3(.45, 1., .10), L, uFlood) : vec3(.10, .15, .58) * .36; col *= mix(.9 + .2 * fract(sin(dot(floor(g) + n * .37, vec2(12.99, 78.23))) * 43758.5), 1., uFlood);
     s = mix(L, col * min(1., smoothstep(w, -w, v) * mix(.8 + .28 * smoothstep(.5, 0., abs(t.y - .5)), 1., uFlood) + exp(-max(v, 0.) * 22.) * .3) + L * .035 * (1. - smoothstep(w, -w, v)), uGrid);
+  }
+  if (uWord.z > 0.) { // «Bis ins letzte Pixel»: буквы собраны из точек этого же экрана, цель полёта - просвет между строками
+    vec2 n = floor(d / uCell + .5), e = mix(d, n * uCell, uWord.w), z = vec2(e.x * uFlat.x - e.y * uFlat.y, e.x * uFlat.y + e.y * uFlat.x) / uWord.xy * .5 + .5;
+    float t = textureLod(uTex, clamp(z, 0., 1.), mix(max(0., log2(float(textureSize(uTex, 0).x) / (2. * uWord.x * uFlat.z * uDpr))), 1.2, uWord.w)).a * step(max(abs(z.x - .5), abs(z.y - .5)), .5), on = step(fract(sin(dot(n, vec2(12.99, 78.23))) * 43758.5), uWord.z * 1.02);
+    s = mix(s, vec3(.074, .067, .059), mix(t, smoothstep(.28, .72, t), uWord.w) * on);
   }
   c = mix(c, mix(s, vec3(.043, .047, .051), uInk), smoothstep(px, -px, scr)); float sh = .62 * exp(-max(box(d - vec2(.0012, .0022), vec2(.1448, .1097), .0145), 0.) * 190.) * (1. - a); o = vec4(c * a, a + sh) * uA;   // под планшетом - тень
 }`,
@@ -223,6 +228,11 @@ function feed() {
     let b = -1, d = 99; for (let i = 0; i < 12; i++) if (free(levelName(i)) || (LV[i].amp && free(levelName(i) + 'z'))) { const r = i >= q - 1 ? i - q + 1 : (q - i) * 1.5; if (r < d) { d = r; b = i; } }
     if (b < 0) { const x = [['cla', 1], ['clb', 1], ['clc', 1], ['car', 1], ['hand', 1]].find(([n]) => free(n)); if (!x) return; want(x[0], 'assets/l/' + x[0] + '.webp', true); continue; } level(b);
   }
+}
+const WORD = [344, 84, 4];                                                  // поле строки в точках экрана планшета и запас чёткости
+function word() { // «Bis ins letzte Pixel» рисуется шрифтом страницы на холсте; просвет между строками - ровно посередине
+  const c = document.createElement('canvas'), [w, h, k] = WORD; c.width = w * k; c.height = h * k; const x = c.getContext('2d'), F = p => x.font = '800 ' + p + 'px Syne'; F(100); const f = Math.floor(9400 * w * k / 100 / x.measureText('LETZTE PIXEL').width); F(f); x.textAlign = 'center'; x.fillStyle = '#000';
+  const m = x.measureText('BIS'), cap = m.actualBoundingBoxAscent || f * .7, gap = 5.5 * k; x.fillText('BIS INS', c.width / 2, c.height / 2 - gap); x.fillText('LETZTE PIXEL', c.width / 2, c.height / 2 + gap + cap); TX.word = { t: tex(c, true), a: 1 };
 }
 const pump = calm => { if (up.length && (calm || up.length > 5 || (pump.t = (pump.t || 0) + 1) > 8)) { pump.t = 0; up.shift()(); } };
 
@@ -284,7 +294,9 @@ function paint(now) {
     const u = full('fx'), k = 1 - ss(11.7, 12, q); gl.blendFunc(gl.DST_COLOR, gl.SRC_COLOR); gl.uniform2f(u.uRes, G.W, G.H); gl.uniform1f(u.uDpr, G.d); gl.uniform2f(u.uDir, ...(OUT.dir || [0, 1]).slice(0, 2)); gl.uniform3f(u.uSh, G.tall ? -.02 : -.06, G.tall ? .34 : .36, OUT.shade * (G.tall ? .86 : .8)); gl.uniform1f(u.uSeed, reduce ? 3 : Math.floor(Math.random() * 9999)); gl.uniform1f(u.uExp, OUT.exp); gl.uniform1f(u.uA, k);  gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
   if (q > 9.98 && have(11)) { // планшет рисуется формулой: остаётся резким до самого пикселя
-    const u = full('pad'), F = sizeOf(11, e), cell = PAD[2] / CELLS, cp = cell * F; gl.uniform2f(u.uRes, G.W, G.H); gl.uniform2f(u.uP, P.x, P.y); gl.uniform1f(u.uDpr, G.d); flat(u, F, theta(11, q)); gl.uniform1f(u.uA, ss(10, 10.2, q) * pop(11)); gl.uniform1f(u.uCell, cell); const sl = slideAt(q); gl.uniform1f(u.uInk, clamp(Math.min(sl - 1, 5 - sl))); gl.uniform1f(u.uGrid, q > G.K ? ss(4, 38, cp) : 0); gl.uniform1f(u.uFlood, ss(.35, 2.2, cp / Math.max(G.W, G.H))); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const u = full('pad'), F = sizeOf(11, e), cell = PAD[2] / CELLS, cp = cell * F; gl.uniform2f(u.uRes, G.W, G.H); gl.uniform2f(u.uP, P.x, P.y); gl.uniform1f(u.uDpr, G.d); flat(u, F, theta(11, q)); gl.uniform1f(u.uA, ss(10, 10.2, q) * pop(11)); gl.uniform1f(u.uCell, cell); const sl = slideAt(q); gl.uniform1f(u.uInk, clamp(Math.min(sl - 1, 5 - sl))); gl.uniform1f(u.uGrid, q > G.K ? ss(4, 38, cp) : 0); gl.uniform1f(u.uFlood, ss(.35, 2.2, cp / Math.max(G.W, G.H)));
+    const wd = TX.word && TX.word.t && cp < 260 ? ss(G.K + .006, G.K + .05, q) : 0, wk = G.tall ? .82 : 1; gl.uniform4f(u.uWord, WORD[0] / 2 * wk * cell, WORD[1] / 2 * wk * cell, wd, ss(2.4, 5.5, cp)); if (wd > 0) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, TX.word.t); }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 }
 
@@ -306,7 +318,7 @@ function pad(q) {
   if (v > 0) { tr(E.pad, 'translate(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px) scale(' + (w / G.m).toFixed(5) + ')'); tr(E.strip, 'translateX(' + (-s * 100).toFixed(3) + '%)'); }
   slides.forEach((el, i) => { const vis = v > 0 && Math.abs(i - s) < 1; if (el._v !== vis) { el._v = vis; el.style.visibility = vis ? 'inherit' : 'hidden'; } });
   VID.forEach((o, i) => { const near = v > 0 && Math.abs(i + 2 - s) < 1.4, p = near && Math.abs(i + 2 - s) < .98 && !reduce; if (near) o.load(); if (o.on !== p) { o.on = p; if (p) o.v.play().catch(() => { o.on = false; }); else o.v.pause(); } });
-  return [x < 72 && y < 34, x + w > G.W - (G.W < 1240 ? 240 : G.W * .2) && y < 34, y < 112 && y > 34 && q > G.K - G.g - .3];
+  const hy = G.H < 430 ? 16 : 34; return [x < 72 && y < hy, x + w > G.W - (G.W < 1240 ? 240 : G.W * .2) && y < hy, y < 112 && y > 34 && q > G.K - G.g - .3];
 }
 const metres = e => { const x = e - Eq[10]; return 9 * Math.exp(-x) * (1 + 1.4 * ss(-9.5, -13.5, x)); };
 function height(e) { const m = metres(e), r = (v, d) => v.toFixed(d).replace('.', ','), two = v => { const p = Math.pow(10, Math.max(0, Math.floor(Math.log10(v)) - 1)); return Math.round(v / p) * p; }; return m >= 1e4 ? two(m / 1e3).toString().replace(/\B(?=(\d{3})+$)/g, '.') + ' km' : m >= 1e3 ? r(m / 1e3, 1) + ' km' : m >= 10 ? two(m) + ' m' : m >= 1 ? r(m, 1) + ' m' : m >= .01 ? Math.round(m * 100) + ' cm' : Math.max(1, Math.round(m * 1000)) + ' mm'; }
@@ -391,7 +403,7 @@ window.V23 = { jump, go, toS, ready: false, get K() { return G.K; }, get len() {
 (async function () {
   if (gl) setup(); layout(); const go0 = () => { last = performance.now(); smooth = target = dist(); base = q = toQ(smooth); open = true; };
   if (!gl) { root.classList.add('flat'); go0(); V23.ready = true; tick(); document.fonts.ready.then(measure); return; }
-  const first3 = [level(0), level(1)]; const drain = setInterval(() => { if (up.length) up.shift()(); }, 10); await Promise.all([...first3, document.fonts.ready.catch(() => {})]); clearInterval(drain); measure(); for (const k in TX) if (TX[k].t) TX[k].a = 1;
+  const first3 = [level(0), level(1)]; const drain = setInterval(() => { if (up.length) up.shift()(); }, 10); await Promise.all([...first3, document.fonts.ready.catch(() => {})]); clearInterval(drain); measure(); for (const k in TX) if (TX[k].t) TX[k].a = 1; try { word(); } catch (e) { console.warn(e); }
   live = true; go0(); render(last); root.classList.add('live'); V23.ready = true; feed(); tick();
   const at = new URLSearchParams(location.search).get('q'); if (at) setTimeout(jump, 200, +at); // ссылка сразу на место: ?q=9
   // ролики прогреваются по одному, пока страница стоит: первый запуск видео не должен попасть в прокрутку

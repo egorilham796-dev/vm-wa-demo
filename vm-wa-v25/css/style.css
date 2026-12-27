@@ -129,5 +129,7 @@ h2:focus{outline:none}
   .endtext p{margin:10px 0 12px}
   .cta{min-height:46px}
 }
+@media (max-width:350px){.tall .site-header{padding-inline:14px 8px}.tall .site-logo img{height:30px}.tall .header-cta{padding:0 1.05em;font-size:14px}}
+@media (max-width:350px){.tall .card h2,.tall .card h3{font-size:1.32rem}}
 @media (max-width:560px){.foot{flex-direction:column;gap:6px}}
 @media (prefers-reduced-motion:reduce){.hint i{animation:none}.endtext{transition-duration:.01s!important;transition-delay:0s!important}}

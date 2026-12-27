@@ -105,7 +105,7 @@ function makeMedia(img,index){
     if(!m.loaded){
       texture.image=still;texture.needsUpdate=true;renderer.initTexture(texture)
     }
-  })
+  }).catch(()=>{})   // a poster that failed to load must not stop the stage
   m.denied=error=>{if(error.name!=='AbortError'){m.live=false;m.playing=false;m.loaded=false}}
   return m
 }
@@ -275,6 +275,13 @@ function jump(ev){
 // Metal also specializes pipelines on the first real draw. Keep the default
 // framebuffer, samples, vertex layouts, clipping, light rig and shadow pass intact.
 const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
+// The page is short until the stage is built, so the browser cannot restore the scroll itself: keep the reader's place here.
+let place=null
+try{
+  history.scrollRestoration='manual'
+  if(['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type))place=sessionStorage.getItem('v24-place')
+}catch{}
+addEventListener('pagehide',()=>{try{if(ready)sessionStorage.setItem('v24-place',clamp(scrollY/range).toFixed(5))}catch{}})
 async function prime(gl){
   const pixel=new Uint8Array(4)
   const finish=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
@@ -317,7 +324,7 @@ async function prime(gl){
   // Keep the warmed drawing buffer intact for the first visible frame.
   range=Math.max(1,main.offsetHeight-innerHeight)
   prevShadow=-1
-  go(links[location.hash.slice(1)]??clamp(scrollY/range))
+  go(place?+place:links[location.hash.slice(1)]??clamp(scrollY/range))
   finish()
 }
 async function init(){
@@ -334,7 +341,7 @@ async function init(){
   }
   media=[...document.querySelectorAll('.project img')].map(makeMedia)
   const loaded=Promise.race([Promise.all(media.map(m=>m.start)),new Promise(resolve=>setTimeout(resolve,1100))])
-  await Promise.all([document.fonts.ready,$('.brand img').decode(),nextFrame()])
+  await Promise.all([document.fonts.ready,$('.brand img').decode().catch(()=>{}),nextFrame()])
   if(!alive)return
   resize()
   ball=marble(scene);lights=lighting(scene,cam,ball)

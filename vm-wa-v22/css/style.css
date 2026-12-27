@@ -42,7 +42,8 @@ h2:focus{outline:none}
 .card a:hover i{transform:translate(3px,-3px)}
 #k1{width:27vw}
 #k2{width:22vw}
-#k3{left:auto;right:max(24px,5vw);top:11.5vh;width:31vw}
+#k3{left:auto;right:max(24px,5vw);top:max(98px,11.5vh);width:31vw}
+@media (max-height:680px) and (min-width:900px){#k3{top:86px;width:34vw}#k3 p{margin-top:9px;font-size:.95rem;line-height:1.38}#k3 a{margin-top:2px;min-height:34px;font-size:.95rem}}
 #k3 h2{font-size:clamp(1.2rem,1.95vw,3.7rem)}
 #k3 h2 span{display:block}
 #k5{width:20.5vw}
@@ -200,5 +201,6 @@ h2:focus{outline:none}
   .endtext p{margin:8px 0 10px}
   .cta{min-height:44px}
 }
+@media (max-width:350px){.tall .site-header{padding-inline:14px 8px;gap:4px}.tall .site-logo img{height:30px}.tall .header-cta{padding:0 1.05em;font-size:14px}.tall .burger{width:42px}}
 @media (max-width:560px){.foot{flex-direction:column;gap:6px}}
 @media (prefers-reduced-motion:reduce){.hint i,.end.still .car{animation:none}.card>*,.sky,.ground,.lift span,.endtext{transition-duration:.01s!important;transition-delay:0s!important}}

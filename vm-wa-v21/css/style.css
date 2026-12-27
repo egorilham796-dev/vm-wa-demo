@@ -43,10 +43,17 @@ h2:focus{outline:none}
 .card.on>*{opacity:1;transform:none;transition:opacity .6s var(--out),transform .8s var(--out)}
 .card.on>:nth-child(2){transition-delay:.1s}
 
-.mon.card{display:grid;grid-template-columns:max-content 1fr;column-gap:4.4%;align-items:start;padding:0 calc(var(--m)*.05) calc(var(--m)*.02)}
+.mon.card{display:grid;grid-template-columns:max-content minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:4.4%;align-items:start;padding:0 calc(var(--m)*.05) calc(var(--m)*.02)}
 .mon.card h2{padding-top:.12em;font-size:calc(var(--m)*.0355)}
 #k2 h2 span{display:block}
 .mon.card p{font-size:max(15px,calc(var(--m)*.0208))}
+/* ссылка под заголовком, а не под текстом: блок ниже и на низком окне не уходит за верх */
+:root:not(.tall) .mon.card>div{display:contents}
+:root:not(.tall) .mon.card>div>*{opacity:0;transform:translate3d(0,18px,0);transition:opacity .22s ease,transform .3s ease}
+:root:not(.tall) .mon.card.on>div>*{opacity:1;transform:none;transition:opacity .6s var(--out) .1s,transform .8s var(--out) .1s}
+:root:not(.tall) .mon.card p{grid-column:2;grid-row:1/3}
+:root:not(.tall) .mon.card a{grid-column:1;grid-row:2;justify-self:start;min-height:34px}
+:root:not(.tall) #k2.mon.card h2{font-size:calc(var(--m)*.0315)}
 .mon.card a{margin-top:2px;font-size:max(15px,calc(var(--m)*.0208))}
 
 /* Texte im Nachthimmel */
@@ -187,6 +194,8 @@ h2:focus{outline:none}
   #k1 p,#k2 p,#pins{display:none}
   .mon.card{column-gap:18px}
   .mon.card h2{font-size:1.05rem}
+  :root:not(.tall) #k2.mon.card h2{font-size:1.05rem}
+  :root:not(.tall) .mon.card a{min-height:24px}
   .sky h2,.pc h3{font-size:1.15rem}
   .sky p,.pc p,.sky a{margin-top:7px;font-size:.84rem;line-height:1.4}
   #k4,.pc{top:64px;left:20px;width:34vw}
@@ -199,5 +208,7 @@ h2:focus{outline:none}
   .next{bottom:0}
   .pin span{font-size:12px}
 }
+@media (max-width:350px){.tall .site-header{padding-inline:14px 8px}.tall .site-logo img{height:30px}.tall .header-cta{padding:0 1.05em;font-size:14px}}
+@media (max-width:350px){.tall .mon.card h2,.tall .sky h2{font-size:1.32rem}.tall #k2.card h2{font-size:1rem}}
 @media (max-width:560px){.foot{flex-direction:column;gap:6px}}
-@media (prefers-reduced-motion:reduce){.hint i{animation:none}.card>*,.hero span,.hero p,.pc,.endtext,.next{transition-duration:.01s!important;transition-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.hint i{animation:none}.card>*,:root:not(.tall) .mon.card>div>*,.hero span,.hero p,.pc,.endtext,.next{transition-duration:.01s!important;transition-delay:0s!important}}

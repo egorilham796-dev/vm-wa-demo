@@ -167,7 +167,7 @@ const lamp = k => k <= 0 ? 0 : reduce ? ss(0, 1, k) : k < .16 ? k * 4 : k < .3 ?
 function boards(q, live) {
   const D = ROAD[G.tall ? 'm' : 'd'], used = [0, 0, 0]; let n = 0; O.fill(0); K.fill(0);
   for (let i = 2; i >= 0; i--) {
-    const Z = D.z + (D.at[i] - q) * D.v, near = ss(3.4, 5.4, Z), a = lamp(Math.min((D.far - Z) / 5, (q - D.from) / 9)) * near, body = ss(D.far + 16, D.far + 10, Z) * ss(D.from - 1, D.from + 4, q) * near; on(caps[i], q > D.from && Z < D.name[0] && Z > D.name[1]);
+    const Z = D.z + (D.at[i] - q) * D.v, near = ss(3.4, 5.4, Z), a = lamp(Math.min((D.far - Z) / 5, (q - D.from) / 9)) * near, body = ss(D.far + 16, D.far + 10, Z) * ss(D.from - 1, D.from + 4, q) * near; on(caps[i], q > D.from && Z < Math.max(D.name[0], stopZ(D) + 3) && Z > D.name[1]);
     if (body < .004) continue; const o = VID[i]; used[i] = 1; o.load(); if (!live || !o.t) continue;
     const s = Math.sin(D.yaw) * D.w / 2, c = Math.cos(D.yaw) * D.w / 2, X = D.x + D.w / 2, P = (x, y, z) => [D.cx + x * D.fx / z, D.cy + (D.hc - y) * D.fy / z], z0 = Z + s, z1 = Math.max(1, Z - s), t = D.yb + D.h;
     gl.activeTexture(gl.TEXTURE3 + n); if (o.fresh && o.v.readyState > 1) { tex(o.v, o.t, true); o.w = o.v.videoWidth; o.h = o.v.videoHeight; o.fresh = false; } else gl.bindTexture(gl.TEXTURE_2D, o.t);
@@ -190,6 +190,8 @@ function still(k) {
 }
 const stillT = k => { const s = stills[stillName(k)]; return s && s.t; };
 const nearest = q => { let k = 0; while (k < 7 && q > (C.st[k] + C.st[k + 1]) / 2) k++; return k; };
+// без фильма картинка стоит на станции; на дороге щитов три, поэтому там три стоянки, по одной у каждого проекта
+const stand = (k, q) => { if (k !== 4) return C.st[k]; const D = ROAD[G.tall ? 'm' : 'd'], z = (Math.max(stopZ(D), D.name[1] + 4) - D.z) / D.v; let i = 0; while (i < 2 && q > (D.at[i] + D.at[i + 1]) / 2 - z) i++; return D.at[i] - z; };
 function feed() { // отрезки грузятся по два, ближайшие к месту чтения - первыми
   if (!filmOn) return; const f = film, cur = f.gopOf[clamp(Math.round(q), 0, f.total - 1)].si;
   while (loading.size < 2) {
@@ -217,7 +219,7 @@ function pick(v, dt) {
   }
   else if (shown && shown.f >= 0 && Math.abs(shown.f - q) < 30) { o.a = shown.t; o.busy = true; }
   else { // фильма ещё нет: кадры станций сменяют друг друга; тексты держатся за кадр, который виден
-    const k = nearest(q); still(k); if (k < 7) still(k + 1); const t = stillT(k), s = t || G.sk || stillT(0); o.a = blank; o.s = s; o.sk = s ? 1 : 0; o.at = t ? C.st[k] : -1; G.sk = s; shown = null;
+    const k = nearest(q); still(k); if (k < 7) still(k + 1); const t = stillT(k), s = t || G.sk || stillT(0); o.a = blank; o.s = s; o.sk = s ? 1 : 0; o.at = t ? stand(k, q) : -1; G.sk = s; shown = null;
   }
   return o;
 }
@@ -285,7 +287,7 @@ function render(now, dt) {
     gl.uniform1f(u.uMix, p.mix); gl.uniform1f(u.uSk, p.sk); gl.uniform1f(u.uShp, p.shp); gl.uniform1f(u.uBl, p.sk ? 0 : sp); gl.uniform1f(u.uSeed, reduce ? 0 : now % 97); gl.uniform3f(u.uO, ...O); gl.uniform3f(u.uK, ...K);
     const born = reduce ? 1 : ss(0, 1100, now - t0), fin = base >= N - 1.5 ? 1 : 0; end += (fin - end) * (1 - Math.exp(-dt / 90)); if (Math.abs(fin - end) < .01) end = fin; else busy = true; if (born < 1) busy = true;
     gl.uniform1f(u.uBorn, born); gl.uniform1f(u.uLime, ss(C.tint[0], C.tint[1], q)); gl.uniform1f(u.uEnd, end); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-  } else { const k = nearest(q); at = C.st[k]; boards(at, false); if (G.st !== k + '' + G.tall) { G.st = k + '' + G.tall; first.src = 'assets/still/' + stillName(k) + '.webp'; if (first.previousElementSibling) first.previousElementSibling.remove(); } fit(at, 0, 0); Object.assign(first.style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' }); }
+  } else { const k = nearest(q); at = stand(k, q); boards(at, false); if (G.st !== k + '' + G.tall) { G.st = k + '' + G.tall; first.src = 'assets/still/' + stillName(k) + '.webp'; if (first.previousElementSibling) first.previousElementSibling.remove(); } fit(at, 0, 0); Object.assign(first.style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' }); }
   const b = at === q ? base : at; let top = false; for (const id in C.text) { const v = b > C.text[id][0] && b < C.text[id][1]; on(E[id], v); if (v) top = true; }
   if (!G.tall && MARKS.d) monitor(at); overlays(at); root.classList.toggle('read', top);
   on(E.endtext, base > C.end); on(E.next, base > C.end); E.end.style.visibility = base > C.end ? 'visible' : 'hidden'; root.classList.toggle('lime', q > C.lime); root.classList.toggle('alley', q > 548 && q < (G.tall ? 706 : 690));
