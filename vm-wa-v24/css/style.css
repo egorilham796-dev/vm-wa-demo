@@ -117,7 +117,7 @@ canvas,#final,.transport,#loader{display:none}
   .cinema #social li{font-size:13px}
   .cinema .transport{bottom:max(1.65svh,100lvh - 98svh)}
 }
-@media(min-aspect-ratio:1101/1000) and (max-height:600px){
+@media(min-aspect-ratio:110001/100000) and (max-height:600px){
   :root{--gutter:3.8vw;--bar:59px}
   .brand img{width:91px}
   .cinema #intro{top:34.5%}
@@ -143,7 +143,7 @@ canvas,#final,.transport,#loader{display:none}
 @media(max-aspect-ratio:11/10){
   .cinema h1 span:not(.word){display:block}
 }
-@media(min-aspect-ratio:1101/1000){
+@media(min-aspect-ratio:110001/100000){
   .cinema #photo,.cinema #web,.cinema #social{top:18%;transform:none;width:30%}
   .cinema #social{top:19%}
   .cinema .project{top:41%}
@@ -151,7 +151,7 @@ canvas,#final,.transport,#loader{display:none}
   .cinema section p{margin-top:1.65svh;line-height:1.43}
   .cinema .more{margin-top:1svh}
 }
-@media(min-aspect-ratio:1101/1000) and (max-height:600px){
+@media(min-aspect-ratio:110001/100000) and (max-height:600px){
   .cinema #web,.cinema #photo,.cinema #social{top:17%}
   .cinema #web h2,.cinema #social h2{font-size:4svh}
   .cinema section p{line-height:1.27}

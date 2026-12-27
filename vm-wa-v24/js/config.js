@@ -230,7 +230,7 @@ function portraitTotal(aspect,end){
   return [...target.toArray(),range/focal,(end?360:0)+az,pitch,sx,sy,2*Math.atan(.5/focal)/rad]
 }
 export function cameraPath(aspect){
-  const portrait=aspect<1.1
+  const portrait=aspect<=1.1
   const rows=stations.map(([p,wide,tall])=>{
     const r=(portrait?tall:wide).slice()
     if(!portrait){

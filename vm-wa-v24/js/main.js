@@ -124,7 +124,7 @@ function resize(){
   width=stage.clientWidth;height=stage.clientHeight
   range=Math.max(1,main.offsetHeight-innerHeight)
   viewHeight.value=height
-  portrait=width/height<1.1
+  portrait=width/height<=1.1
   path=cameraPath(width/height)
   renderer.setPixelRatio(Math.min(devicePixelRatio,touch.matches?1.5:1.75,Math.sqrt(2700000/(width*height))))
   renderer.setSize(width,height,false)
@@ -182,7 +182,7 @@ function overlay(x){
   }
   const nav=x<.038?0:x>=.956?3:x>=.357&&x<.578?2:1
   if(nav!==activeNav){
-    if(activeNav>=0)tabs[activeNav].removeAttribute('aria-current')
+    for(const t of tabs)t.removeAttribute('aria-current')
     tabs[nav].setAttribute('aria-current','location');activeNav=nav
   }
   if(active===7){
@@ -278,7 +278,6 @@ const nextFrame=()=>new Promise(resolve=>requestAnimationFrame(resolve))
 // The page is short until the stage is built, so the browser cannot restore the scroll itself: keep the reader's place here.
 let place=null
 try{
-  history.scrollRestoration='manual'
   if(['reload','back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type))place=sessionStorage.getItem('v24-place')
 }catch{}
 addEventListener('pagehide',()=>{try{if(ready)sessionStorage.setItem('v24-place',clamp(scrollY/range).toFixed(5))}catch{}})
@@ -324,12 +323,14 @@ async function prime(gl){
   // Keep the warmed drawing buffer intact for the first visible frame.
   range=Math.max(1,main.offsetHeight-innerHeight)
   prevShadow=-1
+  if(place&&motion.matches)place=seek.reduce((a,b)=>Math.abs(b-place)<Math.abs(a-place)?b:a)
   go(place?+place:links[location.hash.slice(1)]??clamp(scrollY/range))
   finish()
 }
 async function init(){
   const gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'})
   if(!gl){fallback();return}
+  try{history.scrollRestoration='manual'}catch{}
   root.classList.add('cinema')
   for(let i=0;i<sections.length;i++)setActive(i,false)
   renderer=new T.WebGLRenderer({canvas,context:gl,antialias:true,alpha:false})

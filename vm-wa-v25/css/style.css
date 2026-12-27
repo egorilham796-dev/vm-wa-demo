@@ -88,7 +88,7 @@ h2:focus{outline:none}
 .rail:hover span,.rail a:focus-visible span{opacity:1;transform:none}
 .rail a.on{color:#fff}
 .rail a.on i{background:var(--lime);transform:scaleX(1.7)}
-.foot{position:relative;display:flex;justify-content:space-between;gap:20px;padding:20px max(24px,2.6vw) 24px;background:var(--lime);color:var(--ink);font-size:13px}
+.foot{position:relative;margin-top:-1px;display:flex;justify-content:space-between;gap:20px;padding:20px max(24px,2.6vw) 24px;background:var(--lime);color:var(--ink);font-size:13px}
 .foot a{padding:4px 0}
 
 /* Hochformat: Texte unten, die Zeichnung oben */

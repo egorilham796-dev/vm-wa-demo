@@ -167,7 +167,8 @@ const lamp = k => k <= 0 ? 0 : reduce ? ss(0, 1, k) : k < .16 ? k * 4 : k < .3 ?
 function boards(q, live) {
   const D = ROAD[G.tall ? 'm' : 'd'], used = [0, 0, 0]; let n = 0; O.fill(0); K.fill(0);
   for (let i = 2; i >= 0; i--) {
-    const Z = D.z + (D.at[i] - q) * D.v, near = ss(3.4, 5.4, Z), a = lamp(Math.min((D.far - Z) / 5, (q - D.from) / 9)) * near, body = ss(D.far + 16, D.far + 10, Z) * ss(D.from - 1, D.from + 4, q) * near; on(caps[i], q > D.from && Z < Math.max(D.name[0], stopZ(D) + 3) && Z > D.name[1]);
+    const Z = D.z + (D.at[i] - q) * D.v, near = ss(3.4, 5.4, Z), a = lamp(Math.min((D.far - Z) / 5, (q - D.from) / 9)) * near, body = ss(D.far + 16, D.far + 10, Z) * ss(D.from - 1, D.from + 4, q) * near; on(caps[i], q > D.from && Z < Math.max(D.name[0], stopZ(D) + 3) && Z > D.name[1] && !(i && D.z + (D.at[i - 1] - q) * D.v > D.name[1]));   // пока читают один проект, подпись следующего ждёт
+   
     if (body < .004) continue; const o = VID[i]; used[i] = 1; o.load(); if (!live || !o.t) continue;
     const s = Math.sin(D.yaw) * D.w / 2, c = Math.cos(D.yaw) * D.w / 2, X = D.x + D.w / 2, P = (x, y, z) => [D.cx + x * D.fx / z, D.cy + (D.hc - y) * D.fy / z], z0 = Z + s, z1 = Math.max(1, Z - s), t = D.yb + D.h;
     gl.activeTexture(gl.TEXTURE3 + n); if (o.fresh && o.v.readyState > 1) { tex(o.v, o.t, true); o.w = o.v.videoWidth; o.h = o.v.videoHeight; o.fresh = false; } else gl.bindTexture(gl.TEXTURE_2D, o.t);
@@ -290,7 +291,7 @@ function render(now, dt) {
   } else { const k = nearest(q); at = stand(k, q); boards(at, false); if (G.st !== k + '' + G.tall) { G.st = k + '' + G.tall; first.src = 'assets/still/' + stillName(k) + '.webp'; if (first.previousElementSibling) first.previousElementSibling.remove(); } fit(at, 0, 0); Object.assign(first.style, { left: R.x + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px' }); }
   const b = at === q ? base : at; let top = false; for (const id in C.text) { const v = b > C.text[id][0] && b < C.text[id][1]; on(E[id], v); if (v) top = true; }
   if (!G.tall && MARKS.d) monitor(at); overlays(at); root.classList.toggle('read', top);
-  on(E.endtext, base > C.end); on(E.next, base > C.end); E.end.style.visibility = base > C.end ? 'visible' : 'hidden'; root.classList.toggle('lime', q > C.lime); root.classList.toggle('alley', q > 548 && q < (G.tall ? 706 : 690));
+  const w = reduce || !live ? at : base; on(E.endtext, w > C.end); on(E.next, w > C.end); E.end.style.visibility = w > C.end ? 'visible' : 'hidden'; root.classList.toggle('lime', (reduce || !live ? at : q) > C.lime); root.classList.toggle('alley', q > 548 && q < (G.tall ? 706 : 690));
   if (prevB < C.flash && base >= C.flash && base - prevB < 60) flash();
   op(E.hint, 1 - ss(2, 14, base)); on(E.rail, base > C.rail[0] && base < C.rail[1]); let st = -1; while (st < 5 && base >= C.marks[st + 1]) st++; rails.forEach((r, i) => on(r, i === st));
   prevB = base; return busy;
